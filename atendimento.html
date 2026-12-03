@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Open+Sans:wght@400;600;700&display=swap">
     <script src="js/tema.js"></script>
     <link rel="stylesheet" href="css/atendimento.css">
+    <link rel="stylesheet" href="css/config.css">
   </head>
-  <body>
+  <body data-perfil="sim">
     <div class="app">
       <aside class="sidebar" id="sidebar" aria-label="Menu do atendimento">
         <div class="side-topo">
@@ -158,63 +159,10 @@
       </form>
     </div>
 
-    <div class="config" id="painelConfig" role="dialog" aria-modal="true" aria-labelledby="tituloConfig" hidden>
-      <div class="config-topo">
-        <button class="config-voltar" id="voltarConfig" type="button" aria-label="Voltar">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        </button>
-        <h2 id="tituloConfig">Configurações</h2>
-        <p id="subtituloConfig">Personalize sua experiência</p>
-      </div>
-
-      <div class="config-corpo">
-        <div id="configPrincipal">
-          <h3 class="config-titulo">Conta</h3>
-          <button class="config-card" id="abrirPerfil" type="button">
-            <svg class="config-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-            <span>
-              <strong>Meu perfil</strong>
-              <small>Edite suas informações pessoais</small>
-            </span>
-          </button>
-
-          <h3 class="config-titulo">Preferências</h3>
-          <div class="config-card">
-            <svg class="config-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            <span>
-              <strong>Tema do aplicativo</strong>
-              <small id="temaTexto">Tema claro ativado</small>
-            </span>
-            <button class="tema-switch" id="temaSwitch" type="button" role="switch" aria-checked="false" aria-label="Ativar tema escuro">
-              <span class="tema-polegar"></span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <form id="configPerfil" class="form-consulta" hidden>
-          <label class="campo">Nome
-            <input id="perfilNome" type="text" maxlength="80" required autocomplete="name">
-          </label>
-          <label class="campo">E-mail
-            <input id="perfilEmail" type="email" disabled>
-          </label>
-          <label class="campo">Idade da criança (padrão)
-            <select id="perfilFaixa">
-              <option value="4-6">4 a 6 anos</option>
-              <option value="7-9">7 a 9 anos</option>
-              <option value="10-12">10 a 12 anos</option>
-            </select>
-          </label>
-          <p class="status" id="perfilStatus" role="status"></p>
-          <button class="btn-primary" id="salvarPerfil" type="submit">Salvar alterações</button>
-        </form>
-      </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <script src="js/supabase-client.js"></script>
+    <script src="js/conteudo.js"></script>
+    <script src="js/config.js"></script>
     <script src="js/atendimento.js"></script>
   </body>
 </html>

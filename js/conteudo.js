@@ -16,6 +16,20 @@ const CONTEUDO = {
   // Ex.: { texto: "Minha filha voltou a gostar de ler.", autor: "Mãe da Helena, 9 anos" }
   depoimentos: [],
 
+  // Segurança e privacidade (aparecem no painel de configurações, no index e na IA)
+  seguranca: [
+    { titulo: "Sem gravação da sessão", texto: "As conversas acontecem ao vivo e não são gravadas." },
+    { titulo: "Proteção dos dados", texto: "Informações tratadas com padrões rigorosos de segurança." },
+    { titulo: "Conformidade com a LGPD", texto: "Inclui o cuidado específico com dados de crianças e adolescentes." },
+    { titulo: "Privacidade", texto: "Ambiente reservado entre a família e a profissional." }
+  ],
+
+  // Políticas: o texto completo aparece dentro do painel. Troque pelo texto oficial.
+  politicas: {
+    privacidade: { titulo: "Política de Privacidade", texto: "Texto em elaboração. Em breve esta política estará disponível aqui." },
+    termos: { titulo: "Termos de Uso", texto: "Texto em elaboração. Em breve os termos estarão disponíveis aqui." }
+  },
+
   faq: [
     {
       pergunta: "Como funciona o atendimento?",
@@ -41,6 +55,9 @@ const CONTEUDO = {
 };
 
 (function renderizarConteudo() {
+  // Só roda na página inicial (a tela da IA usa apenas seguranca e politicas)
+  if (!document.getElementById("listaFaq")) return;
+
   const $ = (id) => document.getElementById(id);
 
   // WhatsApp (botão flutuante e botão da seção final)

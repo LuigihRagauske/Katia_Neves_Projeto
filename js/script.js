@@ -42,6 +42,9 @@ function atualizarAcesso(sessao) {
 sb.auth.getSession().then(({ data }) => atualizarAcesso(data.session));
 sb.auth.onAuthStateChange((_evento, sessao) => atualizarAcesso(sessao));
 
+// Botão de configurações (painel compartilhado, em js/config.js)
+document.getElementById("abrirConfig").addEventListener("click", () => Configuracoes.abrir());
+
 // Cabeçalho com sombra ao rolar
 document.documentElement.classList.add("js");
 

@@ -95,35 +95,16 @@ function fecharConsulta() {
   atualizarOverlay();
 }
 
-// Configurações
+// Configurações: o painel é montado e controlado por js/config.js (mesmo painel do index)
 const chaveFaixa = () => `kn_faixa_${usuario.id}`;
-
-function mostrarTelaConfig(tela) {
-  const perfil = tela === "perfil";
-  $("configPrincipal").hidden = perfil;
-  $("configPerfil").hidden = !perfil;
-  $("tituloConfig").textContent = perfil ? "Meu perfil" : "Configurações";
-  $("subtituloConfig").textContent = perfil ? "Edite suas informações pessoais" : "Personalize sua experiência";
-  $("perfilStatus").textContent = "";
-}
 
 function abrirConfig() {
   fecharSidebar();
-  mostrarTelaConfig("principal");
-  atualizarSwitchTema();
-  $("painelConfig").hidden = false;
-  atualizarOverlay();
+  Configuracoes.abrir();
 }
 
 function fecharConfig() {
-  $("painelConfig").hidden = true;
-  atualizarOverlay();
-}
-
-function atualizarSwitchTema() {
-  const escuro = document.documentElement.dataset.tema === "escuro";
-  $("temaSwitch").setAttribute("aria-checked", String(escuro));
-  $("temaTexto").textContent = escuro ? "Tema escuro ativado" : "Tema claro ativado";
+  Configuracoes.fechar();
 }
 
 async function carregarPerfilConfig() {
@@ -621,19 +602,7 @@ $("overlay").addEventListener("click", () => {
 });
 
 $("abrirConfig").addEventListener("click", abrirConfig);
-$("abrirPerfil").addEventListener("click", () => mostrarTelaConfig("perfil"));
-$("voltarConfig").addEventListener("click", () => {
-  if ($("configPerfil").hidden) fecharConfig();
-  else mostrarTelaConfig("principal");
-});
-$("temaSwitch").addEventListener("click", () => {
-  definirTema(document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro");
-  atualizarSwitchTema();
-});
 $("configPerfil").addEventListener("submit", salvarPerfil);
-document.addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape") fecharConfig();
-});
 
 $("historico").addEventListener("click", (evento) => {
   const apagar = evento.target.closest("[data-apagar]");
