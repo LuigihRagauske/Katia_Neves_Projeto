@@ -3,7 +3,7 @@ const botao = document.getElementById("botao");
 
 // Se já estiver logado, vai direto para a home
 sb.auth.getSession().then(({ data }) => {
-  if (data.session) window.location.href = "planos.html";
+  if (data.session) window.location.href = "atendimento.html";
 });
 
 form.addEventListener("submit", async (evento) => {
@@ -25,5 +25,5 @@ form.addEventListener("submit", async (evento) => {
     return mostrarMsg(traduzirErro(error), "erro");
   }
 
-  window.location.href = "planos.html";
+  window.location.href = "atendimento.html";
 });

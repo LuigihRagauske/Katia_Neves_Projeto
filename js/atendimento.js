@@ -57,6 +57,16 @@ function atualizarTopo() {
 function atualizarUso() {
   $("usoTexto").textContent = `${usadas} de ${plano.limite} perguntas neste mês`;
   $("barraUso").style.width = Math.min(100, (usadas / plano.limite) * 100) + "%";
+  atualizarLimite();
+}
+
+// Perguntas do mês esgotadas: bloqueia o envio e mostra os planos
+function atualizarLimite() {
+  const esgotado = usadas >= plano.limite;
+  $("pergunta").disabled = esgotado;
+  $("enviar").disabled = esgotado;
+  $("limiteBox").hidden = !esgotado;
+  $("form").classList.toggle("bloqueado", esgotado);
 }
 
 function mostrarAviso(texto) {
@@ -384,7 +394,7 @@ function criarDigitando() {
 }
 
 function bloquearEnvio(estado) {
-  $("enviar").disabled = estado;
+  $("enviar").disabled = estado || usadas >= plano.limite;
 }
 
 function ajustarAltura() {

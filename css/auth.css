@@ -183,20 +183,22 @@ body {
 }
 
 .eye {
+  position: relative;
   flex: none;
   width: 40px;
   height: 40px;
   margin-right: -8px;
   border: 0;
   background: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   border-radius: 50%;
+  transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .eye svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 22px;
   height: 22px;
   stroke: var(--muted);
@@ -204,18 +206,24 @@ body {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  transform: translate(-50%, -50%);
 }
 
+/* Cadeado fechado (senha oculta) e aberto (senha visível): um por vez, sem aparecer lado a lado */
 .eye .off {
-  display: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
 }
 
 .eye.show .on {
-  display: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
 }
 
 .eye.show .off {
-  display: block;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .eye:focus-visible,
@@ -350,12 +358,12 @@ body {
 }
 
 .btn {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(180, 105, 106, 0.45);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(153, 0, 0, 0.12);
 }
 
 .btn:active:not(:disabled) {
@@ -384,13 +392,9 @@ body {
   text-decoration: underline;
 }
 
-.eye {
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
 .eye:hover {
   background: rgba(153, 0, 0, 0.06);
-  transform: scale(1.08);
+  transform: scale(1.03);
 }
 
 .check input {
@@ -414,5 +418,58 @@ body {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Entrada suave da tela e dos campos */
+.card {
+  animation: entrarCard 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes entrarCard {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.form > * {
+  animation: surgirForm 0.5s ease both;
+}
+
+.form > :nth-child(1) { animation-delay: 0.15s; }
+.form > :nth-child(2) { animation-delay: 0.22s; }
+.form > :nth-child(3) { animation-delay: 0.29s; }
+.form > :nth-child(4) { animation-delay: 0.36s; }
+.form > :nth-child(5) { animation-delay: 0.43s; }
+.form > :nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes surgirForm {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.field input:focus {
+  color: var(--vermelho);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

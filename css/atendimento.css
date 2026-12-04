@@ -1099,3 +1099,26 @@ select:focus {
 .topo-controles {
   align-items: center;
 }
+/* Perguntas do mês esgotadas */
+.limite-box {
+  max-width: 760px;
+  margin: 10px auto 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 14px;
+  background: var(--fundo-erro);
+  color: var(--vermelho);
+  font-size: 14px;
+}
+
+.limite-box p {
+  margin: 0;
+}
+
+.caixa.bloqueado {
+  opacity: 0.6;
+}

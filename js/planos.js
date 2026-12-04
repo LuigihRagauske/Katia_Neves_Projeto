@@ -64,6 +64,13 @@ const abas = document.querySelectorAll(".aba");
 const trocar = new URLSearchParams(window.location.search).has("trocar");
 let perfilAtual = localStorage.getItem("kn_perfil_escolhido") || "familia";
 let escolhendo = false;
+let planoAtivo = null;
+
+// Plano de maior preço da categoria (o "melhor plano")
+function melhorPlano(lista) {
+  const valor = (p) => Number(p.preco.replace(",", "."));
+  return lista.reduce((a, b) => (valor(b) > valor(a) ? b : a));
+}
 
 function marcarAba() {
   abas.forEach((aba) => {
@@ -74,18 +81,32 @@ function marcarAba() {
 }
 
 function renderizarPlanos() {
-  grade.innerHTML = PLANOS[perfilAtual]
-    .map(
-      (p) => `
-        <article class="plano${p.destaque ? " destaque" : ""}">
+  const lista = PLANOS[perfilAtual];
+  const atual = planoAtivo && planoAtivo.perfil === perfilAtual
+    ? lista.find((p) => p.id === planoAtivo.plano)
+    : null;
+
+  // Se o plano atual já for o melhor, só ele aparece
+  const visiveis = atual && atual.id === melhorPlano(lista).id ? [atual] : lista;
+
+  grade.innerHTML = visiveis
+    .map((p) => {
+      const ehAtual = atual && p.id === atual.id;
+      const botao = ehAtual
+        ? '<button class="btn-escolher continuar" type="button" data-acao="continuar">Continuar com esse plano</button>'
+        : `<button class="btn-escolher" type="button" data-id="${p.id}">Escolher ${p.nome}</button>`;
+
+      return `
+        <article class="plano${p.destaque ? " destaque" : ""}${ehAtual ? " atual" : ""}">
+          ${ehAtual ? '<span class="tag-atual">Seu plano</span>' : ""}
           ${p.destaque ? '<span class="selo">Mais escolhido</span>' : ""}
           <h2>${p.nome}</h2>
           <p class="desc">${p.descricao}</p>
           <p class="preco">R$ <strong>${p.preco}</strong><span>/mês</span></p>
           <ul>${p.recursos.map((r) => `<li>${r}</li>`).join("")}</ul>
-          <button class="btn-escolher" type="button" data-id="${p.id}">Escolher ${p.nome}</button>
-        </article>`
-    )
+          ${botao}
+        </article>`;
+    })
     .join("");
 }
 
@@ -101,6 +122,11 @@ abas.forEach((aba) => {
 grade.addEventListener("click", async (evento) => {
   const botao = evento.target.closest(".btn-escolher");
   if (!botao || escolhendo) return;
+
+  if (botao.dataset.acao === "continuar") {
+    window.location.href = "atendimento.html";
+    return;
+  }
 
   const plano = PLANOS[perfilAtual].find((p) => p.id === botao.dataset.id);
   escolhendo = true;
@@ -148,21 +174,28 @@ async function iniciar() {
     return;
   }
 
-  if (!trocar) {
-    const { data: pendente } = await sb
-      .from("assinaturas").select("id").eq("status", "pendente").limit(1).maybeSingle();
-    if (pendente) {
-      window.location.href = "pagamento.html";
-      return;
-    }
+  const { data: pendente } = await sb
+    .from("assinaturas").select("id").eq("status", "pendente").limit(1).maybeSingle();
+  if (pendente && !trocar) {
+    window.location.href = "pagamento.html";
+    return;
+  }
 
-    const { data: ativa } = await sb
-      .from("assinaturas").select("id").eq("status", "ativa")
-      .gt("expira_em", new Date().toISOString()).limit(1).maybeSingle();
-    if (ativa) {
-      window.location.href = "atendimento.html";
-      return;
-    }
+  const { data: ativa } = await sb
+    .from("assinaturas").select("plano, perfil").eq("status", "ativa")
+    .gt("expira_em", new Date().toISOString()).limit(1).maybeSingle();
+
+  // Com plano ativo, o login leva direto ao atendimento
+  if (ativa && !trocar) {
+    window.location.href = "atendimento.html";
+    return;
+  }
+
+  // Em "Mudar de plano", o plano atual aparece marcado
+  if (ativa) {
+    planoAtivo = ativa;
+    perfilAtual = ativa.perfil;
+    localStorage.setItem("kn_perfil_escolhido", perfilAtual);
   }
 
   marcarAba();

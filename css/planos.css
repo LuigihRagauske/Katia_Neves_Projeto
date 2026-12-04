@@ -474,3 +474,26 @@ body {
   font-size: 13px;
   color: #444;
 }
+
+/* Plano em uso */
+.plano.atual {
+  outline: 2px solid var(--vermelho);
+  outline-offset: 4px;
+}
+
+.tag-atual {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--vermelho);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.plano .btn-escolher.continuar {
+  background: #fff;
+  color: var(--vermelho);
+  border: 2px solid var(--vermelho);
+}

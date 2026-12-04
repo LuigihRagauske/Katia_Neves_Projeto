@@ -5,7 +5,7 @@
     <link rel="icon" type="image/png" href="img/favicon-katia.png">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Entrar — Kátia Neves Expert</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Open+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Open+Sans:wght@400;600;700&display=swap">
     <link rel="stylesheet" href="css/auth.css">
   </head>
   <body>
@@ -41,18 +41,19 @@
 
         <div class="field">
           <svg class="ic" viewBox="0 0 24 24">
-            <rect x="5" y="11" width="14" height="10" rx="3"/>
-            <path d="M8 11V8a4 4 0 018 0v3"/>
+            <circle cx="8" cy="15" r="4"/>
+            <path d="M11 12l9-9M16 7l3 3M18 5l2 2"/>
           </svg>
           <input id="senha" type="password" placeholder=" " autocomplete="current-password">
           <label for="senha">Senha</label>
           <button class="eye" type="button" aria-label="Mostrar senha">
-            <svg class="on" viewBox="0 0 24 24">
-              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
-              <circle cx="12" cy="12" r="3"/>
+            <svg class="on" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="3"/>
+              <path d="M8 11V8a4 4 0 018 0v3"/>
             </svg>
-            <svg class="off" viewBox="0 0 24 24">
-              <path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 004.2 4.2"/>
+            <svg class="off" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="3"/>
+              <path d="M8 11V8a4 4 0 017.5-1.9"/>
             </svg>
           </button>
         </div>
