@@ -533,6 +533,7 @@ select:focus {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  justify-content: safe center;
   padding: 28px 20px;
   overflow-y: auto;
 }
@@ -540,7 +541,7 @@ select:focus {
 .vazio {
   max-width: 620px;
   width: 100%;
-  margin: auto;
+  margin: 0 auto;
   text-align: center;
   animation: entrar 0.5s ease backwards;
 }
