@@ -3,14 +3,15 @@
   <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="img/favicon-katia.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://luigihragauske.github.io/Katia_Neves_Projeto/">
     <meta name="description" content="Kátia Neves Expert: orientação educativa para famílias e professores de crianças de 4 a 12 anos.">
     <title>Kátia Neves Expert — Psicopedagogia</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Open+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Open+Sans:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/config.css">
+    <link rel="stylesheet" href="css/landing.css">
     <script src="js/tema.js"></script>
   </head>
   <body>
@@ -36,10 +37,10 @@
           <a class="btn btn-primary" id="linkCriar" href="criar-conta.html">Criar conta</a>
           <a class="btn btn-primary" id="linkMinhaConta" href="atendimento.html" hidden>Minha conta</a>
           <button class="btn-engrenagem" id="abrirConfig" type="button" aria-label="Configurações">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
           </button>
           <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
             <span></span><span></span><span></span>
@@ -70,7 +71,7 @@
             <p class="vagas" id="faixaVagas" hidden></p>
 
             <ul class="confianca">
-              <li>
+              <li class="reveal" style="--d:.2s">
                 <span class="ic" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
                 </span>
@@ -79,7 +80,7 @@
                   <small>Escuta sem julgamento</small>
                 </div>
               </li>
-              <li>
+              <li class="reveal" style="--d:.3s">
                 <span class="ic" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
                 </span>
@@ -88,7 +89,7 @@
                   <small>Dados protegidos pela LGPD</small>
                 </div>
               </li>
-              <li>
+              <li class="reveal" style="--d:.4s">
                 <span class="ic" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 013 3v11a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v11a2 2 0 012-2h7z"/></svg>
                 </span>
@@ -100,41 +101,51 @@
             </ul>
           </div>
 
-          <div class="hero-photo">
-            <img class="foto-katia" src="img/foto-katia.jpeg" alt="Foto da Kátia Neves">
-            <div class="selo">
+          <div class="hero-visual">
+            <div class="foto-wrap" id="heroFoto">
+              <img class="foto-katia" src="img/foto-katia.jpeg" alt="Foto da Kátia Neves">
+            </div>
+            <div class="post-it">Para famílias e professores de crianças de 4 a 12 anos</div>
+            <div class="flutuante">
               <strong>Atendimento humanizado</strong>
-              <small>Orientação para famílias e professores</small>
+              <small>Orientação com calma e clareza</small>
             </div>
           </div>
         </div>
       </section>
 
+      <div class="faixa" aria-hidden="true">
+        <div class="trilho">
+          <span>Acolhimento</span><span>Sigilo</span><span>Método ACOA</span><span>Famílias</span><span>Professores</span><span>Crianças de 4 a 12 anos</span>
+          <span>Acolhimento</span><span>Sigilo</span><span>Método ACOA</span><span>Famílias</span><span>Professores</span><span>Crianças de 4 a 12 anos</span>
+        </div>
+      </div>
+
       <section id="dores" class="section centro">
         <div class="container">
-          <p class="eyebrow">Talvez você se identifique</p>
-          <h2>Algo na rotina de casa ou da escola está pesando?</h2>
+          <p class="eyebrow reveal">Talvez você se identifique</p>
+          <h2 class="reveal">Algo na rotina de casa ou da escola está pesando?</h2>
 
           <div class="dores">
-            <article class="dor">
+            <article class="dor reveal" style="--d:0s">
               <span class="dor-num" aria-hidden="true">01</span>
               <p>A criança se esforça, mas as notas não mostram o que ela sabe.</p>
             </article>
-            <article class="dor">
+            <article class="dor reveal" style="--d:.12s">
               <span class="dor-num" aria-hidden="true">02</span>
               <p>Toda tarefa de casa vira briga, choro ou fuga.</p>
             </article>
-            <article class="dor">
+            <article class="dor reveal" style="--d:.24s">
               <span class="dor-num" aria-hidden="true">03</span>
               <p>Você não sabe se é fase ou se precisa de atenção especial.</p>
             </article>
-            <article class="dor">
+            <article class="dor reveal" style="--d:.36s">
               <span class="dor-num" aria-hidden="true">04</span>
               <p>A escola pede um acompanhamento e você não sabe por onde começar.</p>
             </article>
           </div>
 
-          <p class="dores-cta">
+          <p class="dores-cta reveal">
             Você não precisa enfrentar isso sem ajuda.
             <a class="link-sublinhado" href="#atendimento">Conheça o atendimento →</a>
           </p>
@@ -143,9 +154,9 @@
 
       <section id="sobre" class="section section-alt">
         <div class="container">
-          <p class="eyebrow">Sobre mim</p>
-          <h2>Quem é a Kátia</h2>
-          <div class="about-text">
+          <p class="eyebrow reveal">Sobre mim</p>
+          <blockquote class="citacao reveal">Toda criança aprende. O desafio é encontrar o caminho dela.</blockquote>
+          <div class="about-text reveal">
             <p>
               Este espaço é para contar um pouco da minha trajetória: formação, experiências
               com crianças, famílias e escolas, e o que me move no trabalho.
@@ -156,30 +167,41 @@
               educativas, claras e acolhedoras.
             </p>
           </div>
+
+          <div class="publico">
+            <article class="reveal" style="--d:0s">
+              <h3>Para famílias</h3>
+              <p>Pais e responsáveis que querem entender melhor a rotina de estudo, as emoções e o jeito de aprender de cada filho.</p>
+            </article>
+            <article class="reveal" style="--d:.15s">
+              <h3>Para professores</h3>
+              <p>Educadores que buscam estratégias práticas para planejar aulas, apoiar a alfabetização e cuidar da convivência em sala.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="metodo" class="section">
         <div class="container">
-          <p class="eyebrow">Método ACOA</p>
-          <h2>Como eu trabalho</h2>
+          <p class="eyebrow reveal">Método ACOA</p>
+          <h2 class="reveal">Como eu trabalho</h2>
           <div class="cards">
-            <article class="card-metodo">
+            <article class="card-metodo reveal" style="--d:0s">
               <span class="letra" aria-hidden="true">A</span>
               <h3>Acolher</h3>
               <p>Escutar sem julgamento e reconhecer a preocupação de quem procura ajuda.</p>
             </article>
-            <article class="card-metodo">
+            <article class="card-metodo reveal" style="--d:.12s">
               <span class="letra" aria-hidden="true">C</span>
               <h3>Compreender</h3>
               <p>Entender o contexto, a rotina e com que frequência as situações acontecem.</p>
             </article>
-            <article class="card-metodo">
+            <article class="card-metodo reveal" style="--d:.24s">
               <span class="letra" aria-hidden="true">O</span>
               <h3>Orientar</h3>
               <p>Sugerir estratégias simples e seguras, adequadas à idade da criança.</p>
             </article>
-            <article class="card-metodo">
+            <article class="card-metodo reveal" style="--d:.36s">
               <span class="letra" aria-hidden="true">A</span>
               <h3>Acompanhar</h3>
               <p>Observar por algumas semanas e indicar apoio profissional quando for preciso.</p>
@@ -188,15 +210,15 @@
         </div>
       </section>
 
-      <section id="atendimento" class="section section-alt">
+      <section id="atendimento" class="section">
         <div class="container atendimento-wrap">
           <div class="atendimento-intro centro">
-            <p class="eyebrow">Atendimento virtual</p>
-            <h2>Tire suas dúvidas agora</h2>
-            <p>Orientações educativas gerais, com o método ACOA. Para avaliação individual, você pode marcar uma consulta.</p>
+            <p class="eyebrow reveal">Atendimento virtual</p>
+            <h2 class="reveal">Tire suas dúvidas agora</h2>
+            <p class="reveal">Orientações educativas gerais, com o método ACOA. Para avaliação individual, você pode marcar uma consulta.</p>
           </div>
 
-          <div class="lock-card" id="lockCard">
+          <div class="lock-card reveal" id="lockCard">
             <div class="lock-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
             </div>
@@ -208,7 +230,7 @@
             </div>
           </div>
 
-          <div class="lock-card" id="ctaCard" hidden>
+          <div class="lock-card reveal" id="ctaCard" hidden>
             <div class="lock-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>
             </div>
@@ -222,25 +244,25 @@
         </div>
       </section>
 
-      <section id="depoimentos" class="section" hidden>
+      <section id="depoimentos" class="section section-alt" hidden>
         <div class="container">
-          <p class="eyebrow">Quem já passou por aqui</p>
-          <h2>Histórias de famílias</h2>
+          <p class="eyebrow reveal">Quem já passou por aqui</p>
+          <h2 class="reveal">Histórias de famílias</h2>
           <div class="depoimentos" id="listaDepoimentos"></div>
         </div>
       </section>
 
       <section id="faq" class="section section-alt">
         <div class="container centro">
-          <p class="eyebrow">Dúvidas</p>
-          <h2>Perguntas frequentes</h2>
-          <div class="faq" id="listaFaq"></div>
+          <p class="eyebrow reveal">Dúvidas</p>
+          <h2 class="reveal">Perguntas frequentes</h2>
+          <div class="faq reveal" id="listaFaq"></div>
         </div>
       </section>
 
       <section id="endereco" class="section">
         <div class="container endereco-grid">
-          <div class="endereco-info">
+          <div class="endereco-info reveal">
             <p class="eyebrow">Onde me encontrar</p>
             <h2>Endereço</h2>
             <address>
@@ -251,7 +273,7 @@
             <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Santa+Rosa+de+Lima,+333,+Parque+Paulistano,+S%C3%A3o+Paulo,+SP,+08080-000" target="_blank" rel="noopener">Como chegar</a>
           </div>
 
-          <div class="mapa">
+          <div class="mapa reveal">
             <iframe
               src="https://maps.google.com/maps?q=R.%20Santa%20Rosa%20de%20Lima%2C%20333%20-%20Parque%20Paulistano%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2008080-000&amp;z=16&amp;output=embed"
               loading="lazy"
@@ -263,13 +285,13 @@
 
       <section id="contato" class="cta-final">
         <div class="container">
-          <h2>Dê o primeiro passo com leveza</h2>
-          <p class="cta-sub">Conte um pouco da sua situação e vamos ver juntas o melhor caminho para o seu filho ou aluno.</p>
-          <div class="cta-actions">
+          <h2 class="reveal">Dê o primeiro passo com leveza</h2>
+          <p class="cta-sub reveal">Conte um pouco da sua situação e vamos ver juntas o melhor caminho para o seu filho ou aluno.</p>
+          <div class="cta-actions reveal">
             <a class="btn btn-primary btn-lg" href="#atendimento">Quero conversar</a>
             <a class="btn btn-outline btn-lg" id="linkWhatsapp" href="#" target="_blank" rel="noopener" hidden>Chamar no WhatsApp</a>
           </div>
-          <p class="contato-email">
+          <p class="contato-email reveal">
             Ou escreva para <a id="emailContato" href="mailto:ka.psico@gmail.com">ka.psico@gmail.com</a>
           </p>
         </div>
@@ -293,6 +315,6 @@
 
     <script src="js/conteudo.js"></script>
     <script src="js/config.js"></script>
-    <script src="js/script.js"></script>
+    <script src="js/landing.js"></script>
   </body>
 </html>
