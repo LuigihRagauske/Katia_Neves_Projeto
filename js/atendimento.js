@@ -422,6 +422,13 @@ async function enviar(texto, extra = {}) {
   }
 
   const conversa = conversaAtual || criarConversa(pergunta);
+
+  // Histórico da conversa atual, enviado para a IA lembrar do que já foi dito
+  const historico = conversa.mensagens
+    .filter((m) => !m.erro && m.texto && (m.tipo === "user" || m.tipo === "bot"))
+    .slice(-12)
+    .map((m) => ({ role: m.tipo === "user" ? "user" : "assistant", content: String(m.texto).slice(0, 600) }));
+
   adicionarMensagem({ tipo: "user", texto: extra.resumo || pergunta }, conversa);
 
   $("pergunta").value = "";
@@ -435,7 +442,7 @@ async function enviar(texto, extra = {}) {
 
   try {
     const { data, error } = await sb.functions.invoke("atendimento-ia", {
-      body: { pergunta, perfil: plano.perfil, faixa: $("faixa").value, esclarecido: Boolean(extra.esclarecido) },
+      body: { pergunta, perfil: plano.perfil, faixa: $("faixa").value, esclarecido: Boolean(extra.esclarecido), historico },
     });
 
     digitando.remove();
