@@ -1,18 +1,16 @@
-/* Paleta oficial do manual de marca: preto, vermelho #990000 e #ad3131 */
+/* Telas de acesso (entrar, criar conta, esqueci a senha, nova senha) */
 
 :root {
-  --preto: #000000;
   --vermelho: #990000;
   --vermelho-claro: #ad3131;
   --rosa-escuro: #b4696a;
   --rosa: #c88784;
   --branco: #ffffff;
-  --page: #f3f3f3;
-  --line: #d9d9d9;
-  --muted: #757575;
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top,0px);
-  padding-bottom: env(safe-area-inset-bottom,0px);
+  --preto: #1f1f1f;
+  --line: #e4dcdb;
+  --muted: #7a6f6f;
+  --hover-sombra: 0 16px 32px rgba(153, 0, 0, 0.18);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * {
@@ -25,41 +23,53 @@ body {
 }
 
 body {
-  background: var(--page);
-  font-family: "Open Sans",system-ui,sans-serif;
-  color: var(--preto);
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px 16px;
+  font-family: "Open Sans", system-ui, sans-serif;
+  color: var(--preto);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(200, 135, 132, 0.35), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(173, 49, 49, 0.55), transparent 42%),
+    linear-gradient(180deg, #2a0b0b 0%, #4a0f0f 100%);
 }
 
+/* Cartão: topo em gradiente, formulário em branco, como a tela do meio da referência */
 .card {
   width: 100%;
   max-width: 400px;
   background: var(--branco);
   border-radius: 28px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: entrarCard 0.8s var(--ease-out) both;
+  transition: box-shadow 0.4s ease;
+}
+
+.card:hover {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
 }
 
 .top {
-  background: linear-gradient(180deg, var(--vermelho), var(--rosa));
+  position: relative;
+  background: linear-gradient(170deg, var(--vermelho) 0%, var(--vermelho-claro) 55%, var(--rosa) 100%);
   color: var(--branco);
   text-align: center;
-  padding: 30px 20px 14px;
+  padding: 34px 20px 8px;
 }
 
 .avatar {
-  width: 66px;
-  height: 66px;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 12px;
   border-radius: 50%;
   background: var(--branco);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
 .avatar svg {
@@ -69,18 +79,19 @@ body {
 
 .top h1 {
   margin: 0;
-  font: 600 26px/1.2 "Open Sans",sans-serif;
+  font: 700 26px/1.2 "Open Sans", sans-serif;
 }
 
 .top p {
   margin: 0;
-  font: 400 38px/1.1 "Photograph Signature","Mrs Saint Delafield",cursive;
+  font: 400 36px/1.1 "Mrs Saint Delafield", cursive;
 }
 
+/* Onda de transição entre o topo e o formulário */
 .wave {
   display: block;
   width: 100%;
-  height: 38px;
+  height: 42px;
   margin-top: -1px;
   background: none;
 }
@@ -91,65 +102,49 @@ body {
   height: 100%;
 }
 
+.wave path {
+  fill: var(--branco);
+}
+
 .form {
-  padding: 4px 28px 28px;
+  padding: 8px 28px 30px;
 }
 
-.label {
-  font: 600 16px "Open Sans",sans-serif;
-  margin: 0 0 10px;
+.texto {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
-.roles {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 26px;
-}
-
-.role {
-  flex: 1;
-  padding: 12px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--branco);
-  color: var(--preto);
-  font: 400 14px/1.3 "Open Sans",sans-serif;
-  cursor: pointer;
-}
-
-.role.on {
-  background: linear-gradient(180deg, var(--rosa-escuro), var(--rosa));
-  border-color: var(--rosa-escuro);
-  color: var(--branco);
-}
-
+/* Campos com linha embaixo, como na referência */
 .field {
   position: relative;
   display: flex;
   align-items: center;
   height: 54px;
   margin-bottom: 22px;
-  border-bottom: 2px solid var(--line);
-  transition: border-color .2s;
+  border-bottom: 1.5px solid var(--line);
+  transition: border-color 0.3s ease;
 }
 
 .field:focus-within {
   border-color: var(--vermelho);
 }
 
-.field>svg.ic {
-  width: 22px;
-  height: 22px;
+.field > svg.ic {
+  width: 20px;
+  height: 20px;
   flex: none;
   stroke: var(--muted);
   fill: none;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke .2s;
+  transition: stroke 0.3s ease;
 }
 
-.field:focus-within>svg.ic {
+.field:focus-within > svg.ic {
   stroke: var(--vermelho);
 }
 
@@ -157,31 +152,32 @@ body {
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 14px 8px 0 14px;
+  padding: 14px 8px 0 12px;
   border: 0;
   background: transparent;
-  font: 400 17px "Open Sans",sans-serif;
+  font: 400 16px "Open Sans", sans-serif;
   color: var(--preto);
   outline: none;
 }
 
 .field label {
   position: absolute;
-  left: 36px;
-  top: 15px;
-  font: 400 17px "Open Sans",sans-serif;
+  left: 34px;
+  top: 16px;
+  font: 400 16px "Open Sans", sans-serif;
   color: var(--muted);
   pointer-events: none;
   transform-origin: left top;
-  transition: transform .2s,color .2s;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.field input:focus+label,
-.field input:not(:placeholder-shown)+label {
-  transform: translateY(-14px) scale(.76);
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  transform: translateY(-14px) scale(0.76);
   color: var(--vermelho);
 }
 
+/* Botão de senha: cadeado que fecha e abre, sem aparecer dois ao mesmo tempo */
 .eye {
   position: relative;
   flex: none;
@@ -195,6 +191,11 @@ body {
   transition: background 0.3s ease, transform 0.3s ease;
 }
 
+.eye:hover {
+  background: rgba(153, 0, 0, 0.06);
+  transform: scale(1.03);
+}
+
 .eye svg {
   position: absolute;
   left: 50%;
@@ -206,11 +207,10 @@ body {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: opacity 0.35s ease, transform 0.35s ease;
   transform: translate(-50%, -50%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-/* Cadeado fechado (senha oculta) e aberto (senha visível): um por vez, sem aparecer lado a lado */
 .eye .off {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.6);
@@ -226,87 +226,18 @@ body {
   transform: translate(-50%, -50%) scale(1);
 }
 
-.eye:focus-visible,
-.role:focus-visible,
-.btn:focus-visible,
-.check input:focus-visible {
-  outline: 2px solid var(--vermelho);
-  outline-offset: 2px;
-}
-
-.check {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  font-size: 15px;
-  line-height: 1.4;
-  margin: 4px 0 20px;
-}
-
-.check input {
-  appearance: none;
-  -webkit-appearance: none;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin: 1px 0 0;
-  border: 2px solid var(--vermelho);
-  border-radius: 6px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.check input:checked {
-  background: var(--vermelho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/80% no-repeat;
-}
-
-.btn {
-  width: 100%;
-  height: 58px;
-  border: 0;
-  border-radius: 30px;
-  background: linear-gradient(180deg, var(--rosa-escuro), var(--rosa));
-  color: var(--branco);
-  font: 600 18px "Open Sans",sans-serif;
-  cursor: pointer;
-  box-shadow: 0 8px 18px rgba(180,105,106,.35);
-}
-
-.link {
-  display: block;
-  text-align: center;
-  margin-top: 18px;
-  color: var(--vermelho);
-  font: 600 15px "Open Sans",sans-serif;
-  text-decoration: none;
-}
-
-.texto {
-  margin: 0 0 22px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
 .esqueceu {
   display: block;
   text-align: right;
-  margin: -6px 0 18px;
+  margin: -8px 0 18px;
   font: 600 14px "Open Sans", sans-serif;
   color: var(--vermelho);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.alterna {
-  text-align: center;
-  margin: 18px 0 0;
-  font-size: 15px;
-}
-
-.alterna a {
-  color: var(--vermelho);
-  font-weight: 600;
-  text-decoration: none;
+.esqueceu:hover {
+  text-decoration: underline;
 }
 
 .msg {
@@ -318,6 +249,7 @@ body {
   color: var(--vermelho);
   font-size: 14px;
   line-height: 1.4;
+  animation: entrarMsg 0.35s ease both;
 }
 
 .msg:empty {
@@ -325,9 +257,32 @@ body {
 }
 
 .msg.ok {
-  background: var(--page);
+  background: #faf4f3;
   border-left-color: var(--rosa);
   color: var(--preto);
+}
+
+/* Botão principal: pílula em gradiente, mesmo hover do site */
+.btn {
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(90deg, var(--rosa-escuro), var(--vermelho-claro));
+  color: var(--branco);
+  font: 600 18px "Open Sans", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(153, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: var(--hover-sombra);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn:disabled {
@@ -335,95 +290,37 @@ body {
   cursor: default;
 }
 
-.boas-vindas {
-  margin: 0 0 6px;
-  font: 600 20px/1.3 "Open Sans", sans-serif;
+.btn:focus-visible,
+.eye:focus-visible {
+  outline: 2px solid var(--vermelho);
+  outline-offset: 2px;
 }
 
-.info {
-  margin: 0 0 22px;
+.alterna {
+  margin: 20px 0 0;
+  text-align: center;
   font-size: 15px;
-  line-height: 1.5;
-  color: var(--muted);
+  color: var(--preto);
 }
 
-/* ===== Refinamentos de interação ===== */
-
-.card {
-  transition: box-shadow 0.4s ease;
-}
-
-.card:hover {
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
-}
-
-.btn {
-  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
-}
-
-.btn:hover:not(:disabled) {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 16px 32px rgba(153, 0, 0, 0.12);
-}
-
-.btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
-}
-
-.role {
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.role:hover {
-  transform: translateY(-2px);
-  border-color: var(--rosa);
-  box-shadow: 0 6px 14px rgba(200, 135, 132, 0.25);
-}
-
-.link,
 .alterna a,
-.esqueceu {
+.link {
+  color: var(--vermelho);
+  font-weight: 600;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.link:hover,
 .alterna a:hover,
-.esqueceu:hover {
+.link:hover {
   text-decoration: underline;
 }
 
-.eye:hover {
-  background: rgba(153, 0, 0, 0.06);
-  transform: scale(1.03);
-}
-
-.check input {
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.check input:hover {
-  border-color: var(--rosa-escuro);
-}
-
-.msg {
-  animation: entrarMsg 0.35s ease both;
-}
-
-@keyframes entrarMsg {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Entrada suave da tela e dos campos */
-.card {
-  animation: entrarCard 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.link {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 15px;
 }
 
 @keyframes entrarCard {
@@ -438,6 +335,19 @@ body {
   }
 }
 
+@keyframes entrarMsg {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Campos e botão entram em sequência */
 .form > * {
   animation: surgirForm 0.5s ease both;
 }
@@ -459,10 +369,6 @@ body {
     opacity: 1;
     transform: none;
   }
-}
-
-.field input:focus {
-  color: var(--vermelho);
 }
 
 @media (prefers-reduced-motion: reduce) {
