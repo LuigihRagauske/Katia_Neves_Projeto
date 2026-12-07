@@ -422,12 +422,17 @@ async function enviar(texto, extra = {}) {
   }
 
   const conversa = conversaAtual || criarConversa(pergunta);
+  const totalAntes = conversa.mensagens.length;
 
-  // Histórico da conversa atual, enviado para a IA lembrar do que já foi dito
-  const historico = conversa.mensagens
-    .filter((m) => !m.erro && m.texto && (m.tipo === "user" || m.tipo === "bot"))
-    .slice(-12)
-    .map((m) => ({ role: m.tipo === "user" ? "user" : "assistant", content: String(m.texto).slice(0, 600) }));
+  // Mensagens ainda não resumidas + resumo guardado: a IA lembra de toda a conversa
+  const pendentes = conversa.mensagens
+    .slice(conversa.resumoAte || 0)
+    .filter((m) => !m.erro && m.texto && (m.tipo === "user" || m.tipo === "bot"));
+  const resumir = pendentes.length > 24;
+  const historico = pendentes.slice(-40).map((m) => ({
+    role: m.tipo === "user" ? "user" : "assistant",
+    content: String(m.texto).slice(0, 600),
+  }));
 
   adicionarMensagem({ tipo: "user", texto: extra.resumo || pergunta }, conversa);
 
@@ -442,8 +447,22 @@ async function enviar(texto, extra = {}) {
 
   try {
     const { data, error } = await sb.functions.invoke("atendimento-ia", {
-      body: { pergunta, perfil: plano.perfil, faixa: $("faixa").value, esclarecido: Boolean(extra.esclarecido), historico },
+      body: {
+        pergunta,
+        perfil: plano.perfil,
+        faixa: $("faixa").value,
+        esclarecido: Boolean(extra.esclarecido),
+        historico,
+        resumo: conversa.resumo || "",
+        resumir,
+      },
     });
+
+    // Guarda a memória atualizada da conversa (fica salva junto com ela)
+    if (data?.resumo) {
+      conversa.resumo = data.resumo;
+      conversa.resumoAte = totalAntes;
+    }
 
     digitando.remove();
 
