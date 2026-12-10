@@ -7,7 +7,7 @@ const CONTEUDO = {
   whatsapp: "5511991425558",
   whatsappMensagem: "Olá, Kátia! Vim pelo site e gostaria de conversar.",
 
-  email: "ka.psico@gmail.com",
+  email: "ka.psico96@gmail.com",
 
   // Ex.: 3. Use null para não mostrar a faixa de vagas.
   vagasRestantes: null,

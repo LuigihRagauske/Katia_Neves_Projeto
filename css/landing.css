@@ -233,3 +233,25 @@
 .hero-visual .foto-katia {
   rotate: 0deg !important;
 }
+/* Celular: foto logo abaixo do texto principal e os três tópicos por último */
+@media (max-width: 900px) {
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-text {
+    display: contents;
+  }
+
+  .hero-visual {
+    order: 1;
+    width: 100%;
+    margin-top: 28px;
+  }
+
+  .confianca {
+    order: 2;
+    margin-top: 24px;
+  }
+}
