@@ -11,6 +11,9 @@
   <body>
     <main class="card">
       <header class="top">
+        <button class="voltar" type="button" aria-label="Voltar" onclick="history.back()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
         <div class="avatar">
           <svg viewBox="0 0 60 60" aria-label="Paraquedas">
             <path d="M4 26C8 10 30 2 46 10c10 6 10 18 6 28Q44 32 36 34Q26 30 16 32Q9 28 4 26Z" fill="#990000"/>
@@ -30,11 +33,6 @@
       </div>
 
       <form class="form" id="form" novalidate>
-        <p class="label">Eu sou</p>
-        <div class="roles">
-          <button class="role on" type="button" data-perfil="responsavel">Mãe, pai ou responsável</button>
-          <button class="role" type="button" data-perfil="professor">Professor(a) ou educador(a)</button>
-        </div>
 
         <div class="field">
           <svg class="ic" viewBox="0 0 24 24">
