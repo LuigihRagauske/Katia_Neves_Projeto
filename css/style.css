@@ -366,7 +366,7 @@ h4 {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 80px 0 88px;
+  padding: 40px 0 48px;
   background:
     radial-gradient(circle at 88% 12%, var(--rosa-suave), transparent 50%),
     radial-gradient(circle at 4% 92%, var(--fundo-hero), transparent 45%),
@@ -381,19 +381,22 @@ h4 {
 }
 
 .hero h1 {
-  font: 700 46px/1.15 "Open Sans", sans-serif;
-  color: var(--texto);
+  font: 600 60px/1.2 "Poppins", "Open Sans", sans-serif;
+  letter-spacing: 0;
+  color: #2a2a2a;
 }
 
 .hero h1 span {
   display: block;
-  font: 400 64px/1.1 "Mrs Saint Delafield", cursive;
+  padding-top: 6px;
+  font: 400 68px/1.3 "Mrs Saint Delafield", cursive;
+  letter-spacing: 0;
   color: var(--vermelho-claro);
 }
 
 .lead {
   max-width: 520px;
-  margin: 22px 0 32px;
+  margin: 14px 0 24px;
   font-size: 18px;
   color: var(--texto-suave);
 }
@@ -420,8 +423,8 @@ h4 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin: 44px 0 0;
-  padding: 24px 0 0;
+  margin: 28px 0 0;
+  padding: 18px 0 0;
   border-top: 1px solid var(--line);
 }
 
@@ -556,7 +559,7 @@ h4 {
 }
 
 .about-text p {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-size: 17px;
   color: var(--texto-suave);
 }
@@ -944,11 +947,11 @@ h4 {
   }
 
   .hero h1 {
-    font-size: 38px;
+    font-size: 36px;
   }
 
   .hero h1 span {
-    font-size: 54px;
+    font-size: 52px;
   }
 
   .lead {
@@ -1045,15 +1048,15 @@ h4 {
   }
 
   .hero {
-    padding: 48px 0 56px;
+    padding: 28px 0 36px;
   }
 
   .hero h1 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .hero h1 span {
-    font-size: 48px;
+    font-size: 46px;
   }
 
   .confianca,

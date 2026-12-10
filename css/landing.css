@@ -19,12 +19,13 @@
 
 .foto-wrap {
   position: relative;
-  transform: rotate(-2deg);
-  transition: transform 0.7s var(--ease-out);
+  transform: scale(1);
+  transition: transform 0.3s ease;
+  cursor: pointer;
 }
 
 .foto-wrap:hover {
-  transform: rotate(-2deg) translateY(-4px) scale(1.03);
+  transform: translateY(-6px) scale(1.04);
 }
 
 .foto-wrap .foto-katia {
@@ -34,52 +35,11 @@
   object-fit: cover;
   border-radius: 28px;
   box-shadow: var(--sombra);
-  transition: box-shadow 0.7s var(--ease-out);
+  transition: box-shadow 0.3s ease;
 }
 
 .foto-wrap:hover .foto-katia {
-  box-shadow: var(--hover-sombra);
-}
-
-.post-it {
-  position: absolute;
-  right: -24px;
-  bottom: -52px;
-  max-width: 210px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: var(--rosa-escuro);
-  color: #fff;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.35;
-  transform: rotate(4deg);
-  box-shadow: var(--sombra);
-}
-
-.flutuante {
-  position: absolute;
-  left: -48px;
-  top: -28px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--branco);
-  box-shadow: var(--sombra);
-  animation: flutuar 6s ease-in-out infinite;
-}
-
-.flutuante strong,
-.flutuante small {
-  display: block;
-}
-
-.flutuante small {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-@keyframes flutuar {
-  50% { transform: translateY(-8px); }
+  box-shadow: 0 22px 44px rgba(153, 0, 0, 0.22);
 }
 
 /* Faixa de destaques em movimento contínuo */
@@ -253,16 +213,7 @@
     grid-template-columns: 1fr;
   }
 
-  .post-it {
-    right: 0;
-  }
-
-  .flutuante {
-    left: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
@@ -274,4 +225,5 @@
     opacity: 1;
     transform: none;
   }
+}
 }
