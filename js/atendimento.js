@@ -18,7 +18,7 @@ const NOMES_FAIXA = {
   "10-12": "10 a 12 anos",
 };
 
-const WHATSAPP_KATIA = "5511979578069";
+const WHATSAPP_KATIA = "5511991425558";
 
 const $ = (id) => document.getElementById(id);
 const normalizar = (texto) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

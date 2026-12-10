@@ -4,7 +4,7 @@
 
 const CONTEUDO = {
   // Número do WhatsApp com DDI e DDD, só números. Ex.: "5511999999999"
-  whatsapp: "5511979578069",
+  whatsapp: "5511991425558",
   whatsappMensagem: "Olá, Kátia! Vim pelo site e gostaria de conversar.",
 
   email: "ka.psico@gmail.com",
