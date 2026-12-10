@@ -227,3 +227,9 @@
   }
 }
 }
+/* Foto sempre reta (zera qualquer inclinação herdada de outro CSS) */
+.hero-visual,
+.hero-visual .foto-wrap,
+.hero-visual .foto-katia {
+  rotate: 0deg !important;
+}
