@@ -1,5 +1,5 @@
 // Chave Pix da Kátia: cole aqui quando tiver. Enquanto estiver assim, a tela avisa que a chave não foi cadastrada.
-const CHAVE_PIX = "COLE_AQUI_A_CHAVE_PIX";
+const CHAVE_PIX = "ka.psico96@gmail.com";
 
 const $ = (id) => document.getElementById(id);
 
